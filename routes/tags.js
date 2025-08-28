@@ -1,11 +1,10 @@
 const express = require('express');
 const supabase = require('../config/supabase');
-const { authenticateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
 // Get all tags
-router.get('/', authenticateToken, async (req, res) => {
+router.get('/', async (req, res) => {
   try {
     const { limit = 50, offset = 0 } = req.query;
 
@@ -35,7 +34,7 @@ router.get('/', authenticateToken, async (req, res) => {
 });
 
 // Get tag by ID
-router.get('/:id', authenticateToken, async (req, res) => {
+router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -58,7 +57,7 @@ router.get('/:id', authenticateToken, async (req, res) => {
 });
 
 // Create new tag
-router.post('/', authenticateToken, async (req, res) => {
+router.post('/', async (req, res) => {
   try {
     const { name } = req.body;
 
@@ -88,7 +87,7 @@ router.post('/', authenticateToken, async (req, res) => {
 });
 
 // Update tag
-router.put('/:id', authenticateToken, async (req, res) => {
+router.put('/:id', async (req, res) => {
   try {
     const { id } = req.params;
     const { name } = req.body;
@@ -120,7 +119,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
 });
 
 // Delete tag
-router.delete('/:id', authenticateToken, async (req, res) => {
+router.delete('/:id', async (req, res) => {
   try {
     const { id } = req.params;
 
